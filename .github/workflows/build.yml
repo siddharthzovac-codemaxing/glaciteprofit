@@ -1,0 +1,35 @@
+name: Build Fabric 26.2 Mod JAR
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - name: Set up Gradle 9.5.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.5.1'
+
+      - name: Build Fabric 26.2 mod JAR
+        run: gradle build
+
+      - name: Upload playable mod JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: glaciteprofit-fabric-26.2-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error
